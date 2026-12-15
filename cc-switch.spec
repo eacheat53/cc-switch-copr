@@ -14,13 +14,9 @@ Summary:        All-in-One Assistant for Claude Code, Codex & Gemini CLI
 
 License:        MIT
 URL:            https://github.com/farion1231/cc-switch
-%ifarch x86_64
 Source0:        https://github.com/farion1231/cc-switch/releases/download/v4.0.55/CC-Switch-v4.0.55-Linux-x86_64.rpm#/%{name}-%{version}-x86_64.rpm
-%endif
-%ifarch aarch64
-Source0:        https://github.com/farion1231/cc-switch/releases/download/v4.0.55/CC-Switch-v4.0.55-Linux-arm64.rpm#/%{name}-%{version}-aarch64.rpm
-%endif
-Source1:        https://raw.githubusercontent.com/farion1231/cc-switch/%{upstream_tag}/LICENSE#/%{name}-%{version}-LICENSE
+Source1:        https://github.com/farion1231/cc-switch/releases/download/v4.0.55/CC-Switch-v4.0.55-Linux-arm64.rpm#/%{name}-%{version}-aarch64.rpm
+Source2:        https://raw.githubusercontent.com/farion1231/cc-switch/%{upstream_tag}/LICENSE#/%{name}-%{version}-LICENSE
 
 ExclusiveArch:  x86_64 aarch64
 
@@ -39,8 +35,13 @@ release.
 %prep
 rm -rf extracted
 mkdir -p extracted
-cp -p %{SOURCE1} ./LICENSE
+cp -p %{SOURCE2} ./LICENSE
+%ifarch x86_64
 (cd extracted && rpm2cpio %{SOURCE0} | cpio -idmu --quiet)
+%endif
+%ifarch aarch64
+(cd extracted && rpm2cpio %{SOURCE1} | cpio -idmu --quiet)
+%endif
 test -x extracted/usr/bin/cc-switch
 test -f extracted/usr/share/applications/cc-switch.desktop
 
