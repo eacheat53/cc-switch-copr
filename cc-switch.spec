@@ -4,8 +4,8 @@
 %global __brp_check_rpaths %{nil}
 %global _build_id_links none
 
-%global upstream_tag v4.0.64
-%global package_version 4.0.64
+%global upstream_tag v4.0.65
+%global package_version 4.0.65
 
 Name:           cc-switch
 Version:        %{package_version}
@@ -14,8 +14,8 @@ Summary:        All-in-One Assistant for Claude Code, Codex & Gemini CLI
 
 License:        MIT
 URL:            https://github.com/farion1231/cc-switch
-Source0:        https://github.com/farion1231/cc-switch/releases/download/v4.0.64/CC-Switch-v4.0.64-Linux-x86_64.rpm#/%{name}-%{version}-x86_64.rpm
-Source1:        https://github.com/farion1231/cc-switch/releases/download/v4.0.64/CC-Switch-v4.0.64-Linux-arm64.rpm#/%{name}-%{version}-aarch64.rpm
+Source0:        https://github.com/farion1231/cc-switch/releases/download/v4.0.65/CC-Switch-v4.0.65-Linux-x86_64.rpm#/%{name}-%{version}-x86_64.rpm
+Source1:        https://github.com/farion1231/cc-switch/releases/download/v4.0.65/CC-Switch-v4.0.65-Linux-arm64.rpm#/%{name}-%{version}-aarch64.rpm
 Source2:        https://raw.githubusercontent.com/farion1231/cc-switch/%{upstream_tag}/LICENSE#/%{name}-%{version}-LICENSE
 
 ExclusiveArch:  x86_64 aarch64
@@ -64,5 +64,5 @@ done
 %{_datadir}/icons/hicolor/*/apps/cc-switch.png
 
 %changelog
-* Mon Dec 28 2026 Automation <actions@github.com> - 4.0.64-1
-- Repackage upstream v4.0.64
+* Tue Dec 29 2026 Automation <actions@github.com> - 4.0.65-1
+- Repackage upstream v4.0.65
